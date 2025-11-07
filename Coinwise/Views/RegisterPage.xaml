@@ -1,0 +1,122 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Coinwise.Views.RegisterPage"
+             Title="COINWISE"
+             BackgroundColor="#DCDCDC">
+
+    <ContentPage.Resources>
+        <Style TargetType="Entry">
+            <Setter Property="HeightRequest" Value="48" />
+            <Setter Property="Margin" Value="0,5,0,5" />
+            <Setter Property="BackgroundColor" Value="White" />
+            <Setter Property="PlaceholderColor" Value="Gray" />
+            <Setter Property="TextColor" Value="Black" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <Frame CornerRadius="30"
+               HasShadow="True"
+               Padding="0"
+               Margin="40,60,40,60"
+               BackgroundColor="#F7F4EC"
+               WidthRequest="300"
+               HorizontalOptions="Center"
+               VerticalOptions="Center">
+
+            <VerticalStackLayout Padding="30" Spacing="15">
+
+                <Label Text="COINWISE"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       TextColor="#333333"
+                       HorizontalOptions="Center"
+                       Margin="0,20,0,0" />
+
+                <Label Text="Track your savings easily."
+                       FontSize="14"
+                       HorizontalOptions="Center"
+                       TextColor="#888888"
+                       Margin="0,0,0,10" />
+
+                <Label Text="Create Account"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Start"
+                       Margin="0,15,0,10"
+                       TextColor="#333333" />
+
+                <Entry x:Name="nameEntry" Placeholder="Full name" />
+                <Entry x:Name="emailEntry" Placeholder="Email" Keyboard="Email" />
+
+                <!-- Password field with eye icon -->
+                <Grid ColumnDefinitions="*, Auto" Margin="0,5,0,5">
+                    <Entry Grid.Column="0" x:Name="passEntry" Placeholder="Password" IsPassword="True" />
+                    <ImageButton Grid.Column="1"
+                                 Source="eye_off_icon.png"
+                                 BackgroundColor="Transparent"
+                                 WidthRequest="40"
+                                 HeightRequest="40"
+                                 VerticalOptions="Center"
+                                 Clicked="OnTogglePasswordVisibilityClicked" />
+                </Grid>
+
+                <!-- Confirm Password field with eye icon -->
+                <Grid ColumnDefinitions="*, Auto" Margin="0,5,0,5">
+                    <Entry Grid.Column="0" x:Name="confirmEntry" Placeholder="Confirm Password" IsPassword="True" />
+                    <ImageButton Grid.Column="1"
+                                 Source="eye_off_icon.png"
+                                 BackgroundColor="Transparent"
+                                 WidthRequest="40"
+                                 HeightRequest="40"
+                                 VerticalOptions="Center"
+                                 Clicked="OnToggleConfirmPasswordVisibilityClicked" />
+                </Grid>
+
+                <!-- Terms and Privacy -->
+                <HorizontalStackLayout Spacing="5" Margin="0,10,0,0">
+                    <CheckBox x:Name="termsCheckBox" Color="#6750A4" />
+                    <Label VerticalOptions="Center">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="I agree with the " FontSize="14" TextColor="Black"/>
+                                <Span Text="Terms and Privacy Policy." FontSize="14" TextColor="#6750A4" FontAttributes="Bold"/>
+                            </FormattedString>
+                        </Label.FormattedText>
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnTermsPolicyTapped" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                </HorizontalStackLayout>
+
+                <!-- Sign up button -->
+                <Button Text="Sign up"
+                        BackgroundColor="#6750A4"
+                        TextColor="White"
+                        CornerRadius="8"
+                        HeightRequest="50"
+                        Margin="0,20,0,10"
+                        Clicked="OnSignUpClicked" />
+
+                <Label x:Name="msg"
+                       TextColor="Red"
+                       HorizontalOptions="Center"
+                       FontAttributes="Italic" />
+
+                <!-- Login link -->
+                <HorizontalStackLayout HorizontalOptions="Center" Margin="0,5,0,30">
+                    <Label Text="Already have an account?" FontSize="14" TextColor="#555555" />
+                    <Label Text=" Log in here."
+                           FontSize="14"
+                           TextColor="#6750A4"
+                           FontAttributes="Bold">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnLoginTapped" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                </HorizontalStackLayout>
+
+            </VerticalStackLayout>
+        </Frame>
+    </ScrollView>
+</ContentPage>

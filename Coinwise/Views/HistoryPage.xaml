@@ -1,0 +1,52 @@
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:Coinwise.Views"
+    x:Class="Coinwise.Views.HistoryPage"
+    Title="Transaction History">
+
+    <ContentPage.Content>
+        <StackLayout Padding="10">
+
+            <Label 
+                Text="Transaction History" 
+                FontSize="24" 
+                FontAttributes="Bold" 
+                HorizontalOptions="Center" 
+                Margin="0,0,0,10"/>
+
+            <ListView 
+                x:Name="transactionsListView"
+                HasUnevenRows="True"
+                SeparatorVisibility="Default">
+
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <StackLayout Padding="10" Orientation="Vertical">
+                                <Label 
+                                    Text="{Binding Title}" 
+                                    FontSize="18" 
+                                    FontAttributes="Bold"/>
+                                <Label 
+                                    Text="{Binding Amount, StringFormat='₱{0:F2}'}" 
+                                    FontSize="16" 
+                                    TextColor="Green"/>
+                                <Label 
+                                    Text="{Binding Category}" 
+                                    FontSize="14" 
+                                    TextColor="Gray"/>
+                                <Label 
+                                    Text="{Binding Date, StringFormat='{0:MMM dd, yyyy}'}" 
+                                    FontSize="14" 
+                                    TextColor="Gray"/>
+                            </StackLayout>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+
+            </ListView>
+
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>
